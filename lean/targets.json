@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "74d1ae808c455f336942e6f90189b1fff4fb4396d14730d0680ecce75d91c364",
-      "source": {
-        "revision": "1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
-        "path": "README.md",
-        "sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913",
-        "authors": [
-          "Gee-Choon Lau"
-        ],
-        "locator": "Section 3, Conjecture 3.3, p. 13.",
-        "prior_credit": "Gee-Choon Lau gives constructions with equal numbers of edges and vertices in Theorem 2.2 and infinite families of special cases in Corollary 2.3."
-      },
       "reading": {
         "en": {
           "statement": "For every choice of integers $c\\ge 1$, $\\mu\\ge c$, and $\\ell\\ge 1$, there exist infinitely many pairwise non-isomorphic finite, simple, loopless tripartite graphs $G$ with exactly $c$ connected components, exactly $\\ell$ pendant vertices, cyclomatic number $\\lvert E(G)\\rvert-\\lvert V(G)\\rvert+c=\\mu$, and local antimagic total chromatic number $\\chi_{\\mathrm{lat}}(G)=3$.\n\nEquivalently, for each fixed triple and each nonnegative integer $N$, some such graph has at least $N$ vertices. There are only finitely many isomorphism classes of simple graphs of any given order, so infinitely many isomorphism classes amount to unbounded order. The orders attained may have gaps.",
@@ -35,7 +23,43 @@
           "title": "局部反魔总色数为三的无穷多个有限三部图",
           "value": "形式化固定三个指定参数，同时允许图的阶数增大。它用覆盖全部顶点和边的同一个标号来定义顶点权重，并刻画权重数的可达性和最小性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The rank may equal the number of components and either positive count may equal one. An order bound of zero is included. The graph may have order strictly above any chosen bound.",
+        "correspondence": {
+          "conclusion": "For each such triple and each natural-number order bound a single graph has an order at least that bound and meets the counts, rank, and ordinary chromatic requirement. Three weights are attained and every admissible labeling has at least three.",
+          "correspondence": "Finite simple graphs of bounded order have only finitely many isomorphism classes. Relabeling on a finite ordinal preserves all graph and weight conditions. The rearranged rank equality and the two minimum clauses are equivalent to the original numerical assertions.",
+          "definitions": "Section 1 supplies the finite simple loopless graph convention, positive consecutive total labels, incident-edge weight sum, adjacent weight inequality, and the global minimum over total labelings. The discussion of odd cycles and the proof of Theorem 2.2 support the ordinary chromatic number three reading of tripartite.",
+          "hypotheses": "There is at least one connected component and at least one pendant vertex, and the prescribed cyclomatic number is at least the component count. Consequently all three of the paper’s integer parameters are natural numbers.",
+          "reviewer": "site-review-YQJ9Asyy4A8-QDFamftT3fmX5MZUsYuH4eMmbVcMtuw",
+          "scope": "This target covers Lau’s full Conjecture 3.3 as a positive assertion. Lau’s Problem 3.3 on unicyclic graphs with attached paths and Conjecture 3.1 on the universal behavior of unicyclic tripartite graphs are distinct questions.",
+          "source_statement": "The source is the final conjecture in Section 3 of Gee-Choon Lau’s first arXiv version, page 13. For every allowed triple the author asks for infinitely many tripartite graphs with the prescribed components, leaves, and cyclomatic number and local antimagic total chromatic number three."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. The review uses finite graph isomorphism, an integer rearrangement of the rank equation, and the attainment and lower bound description of a minimum to compare the formulations.",
+        "domains": "Natural numbers index the prescribed counts and the order bound. Each witness uses a finite ordinal vertex set, a simple graph, and one bijection with an inclusive interval of positive natural labels for the whole graph.",
+        "evidence": {
+          "audit_sha256": "7fc9e416984a6880bdccdd4885df2efa07f3052d92037a8584fecf09bc677651",
+          "owner_pull_request": 1,
+          "proposal_sha256": "67252692f464f28112e5c6d79c82ec43545374c3855fd8854dc0749f745a2cbf"
+        },
+        "nonvacuity": "The triple of unit counts meets the input conditions. The goal supplies a graph for every bound and an admissible labeling of each witness that produces three distinct weights.",
+        "preparer": "site-publication-1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
+        "reviewer": "site-review-YQJ9Asyy4A8-QDFamftT3fmX5MZUsYuH4eMmbVcMtuw",
+        "source_sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913",
+        "target_digest": "74d1ae808c455f336942e6f90189b1fff4fb4396d14730d0680ecce75d91c364"
+      },
+      "source": {
+        "authors": [
+          "Gee-Choon Lau"
+        ],
+        "locator": "Section 3, Conjecture 3.3, p. 13.",
+        "path": "README.md",
+        "prior_credit": "Gee-Choon Lau gives constructions with equal numbers of edges and vertices in Theorem 2.2 and infinite families of special cases in Corollary 2.3.",
+        "revision": "1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
+        "sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913"
+      },
+      "state": "ready",
+      "target_digest": "74d1ae808c455f336942e6f90189b1fff4fb4396d14730d0680ecce75d91c364"
     }
   }
 }

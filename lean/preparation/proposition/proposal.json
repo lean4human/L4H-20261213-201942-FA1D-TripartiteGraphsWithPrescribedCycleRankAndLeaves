@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every choice of integers $c\\ge 1$, $\\mu\\ge c$, and $\\ell\\ge 1$,",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (c μ ℓ : ℕ), 1 ≤ c → c ≤ μ → 1 ≤ ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each fixed triple and each nonnegative integer $N$, some such graph has at least $N$ vertices.",
+      "id": "unbounded-finite-order",
+      "lean_fragment": "∀ N : ℕ, ∃ (p : ℕ) (G : SimpleGraph (Fin p)),\n    N ≤ p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly $c$ connected components, exactly $\\ell$ pendant vertices,",
+      "id": "connected-component-count",
+      "lean_fragment": "Nat.card G.ConnectedComponent = c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a pendant vertex has degree one. For a graph with",
+      "id": "pendant-vertex-count",
+      "lean_fragment": "Nat.card {v : Fin p // Nat.card {w : Fin p // G.Adj v w} = 1} = ℓ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cyclomatic number $\\lvert E(G)\\rvert-\\lvert V(G)\\rvert+c=\\mu$",
+      "id": "cyclomatic-number",
+      "lean_fragment": "Nat.card G.edgeSet + c = p + μ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a tripartite graph has ordinary chromatic number three,",
+      "id": "ordinary-chromatic-number",
+      "lean_fragment": "G.chromaticNumber = 3 ∧\n    (let Labeling :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a total labeling is a bijection $h: V(G)\\sqcup E(G)\\to\\{1,2,\\dots,p+q\\}$.",
+      "id": "total-labeling-bijection",
+      "lean_fragment": "let Labeling := (Fin p ⊕ G.edgeSet) ≃ Set.Icc (1 : ℕ) (p + Nat.card G.edgeSet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight at a vertex $v$ is $h(v)+\\sum_{e\\ni v} h(e)$.",
+      "id": "incident-edge-weights",
+      "lean_fragment": "let weight : Labeling → Fin p → ℕ := fun h v => by\n       classical\n       letI : Fintype G.edgeSet := Fintype.ofFinite _\n       exact (h (Sum.inl v)).val +\n         Finset.sum\n           ((Finset.univ : Finset G.edgeSet).filter (fun e => e.val ∈ G.incidenceSet v))\n           (fun e => (h (Sum.inr e)).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The labeling is local antimagic if adjacent vertices have different weights.",
+      "id": "adjacent-weights-differ",
+      "lean_fragment": "let admissible : Labeling → Prop := fun h =>\n       ∀ u v, G.Adj u v → weight h u ≠ weight h v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local antimagic total chromatic number is the minimum number of distinct vertex weights over all such labelings of the whole graph.",
+      "id": "attained-global-minimum",
+      "lean_fragment": "let colorCount : Labeling → ℕ := fun h => Nat.card (Set.range (weight h))\n     let admissible : Labeling → Prop := fun h =>\n       ∀ u v, G.Adj u v → weight h u ≠ weight h v\n     (∃ h : Labeling, admissible h ∧ colorCount h = 3) ∧\n       (∀ h : Labeling, admissible h → 3 ≤ colorCount h)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the requested infinite family by arbitrarily large finite orders for each fixed triple of parameters. It describes whole-graph total labelings and records both attainment of three induced weights and the lower bound over admissible labelings.",
+      "credit": "Gee-Choon Lau proposed Conjecture 3.3 in the first arXiv version of his paper on cut-and-merge constructions for graphs with pendant vertices. The same paper gives some cases through the construction in Theorem 2.2 and Corollary 2.3.",
+      "motivation": "Lau constructs arbitrarily large examples from odd cycles with attached paths and considers disconnected examples as well. The conjecture asks how far this phenomenon extends when the numbers of components and leaves and the cyclomatic number are prescribed.",
+      "statement": "For every choice of integers $c\\ge 1$, $\\mu\\ge c$, and $\\ell\\ge 1$, there exist infinitely many pairwise non-isomorphic finite, simple, loopless tripartite graphs $G$ with exactly $c$ connected components, exactly $\\ell$ pendant vertices, cyclomatic number $\\lvert E(G)\\rvert-\\lvert V(G)\\rvert+c=\\mu$, and local antimagic total chromatic number $\\chi_{\\mathrm{lat}}(G)=3$.\n\nEquivalently, for each fixed triple and each nonnegative integer $N$, some such graph has at least $N$ vertices. There are only finitely many isomorphism classes of simple graphs of any given order, so infinitely many isomorphism classes amount to unbounded order. The orders attained may have gaps.",
+      "title": "Infinitely many tripartite graphs with local antimagic total chromatic number three"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每组固定参数要求图的阶数无上界。它用覆盖整张图的总标号计算权重，并分别陈述三种权重可达到以及每个合格标号至少产生三种权重。",
+      "credit": "Gee-Choon Lau 在其研究悬挂顶点的切分与合并构造论文的首个 arXiv 版本中提出猜想 3.3。同一论文的定理 2.2 和推论 2.3 给出了若干特例。",
+      "motivation": "Lau 的构造用带悬挂路径的奇圈给出阶数可任意增大的例图，也得到非连通例图。猜想询问在预先指定连通分量数、圈秩和悬挂顶点数后，能否得到这样的无穷族。",
+      "statement": "对任意整数 $c\\ge 1$、$\\mu\\ge c$ 和 $\\ell\\ge 1$，存在无穷多个两两非同构的有限、简单、无环边三部图 $G$，恰有 $c$ 个连通分量和 $\\ell$ 个悬挂顶点，圈秩为 $\\lvert E(G)\\rvert-\\lvert V(G)\\rvert+c=\\mu$，且局部反魔总色数 $\\chi_{\\mathrm{lat}}(G)=3$。\n\n等价地，固定这三个参数后，对每个非负整数 $N$，都存在满足上述条件且至少有 $N$ 个顶点的图。给定阶数的简单图只有有限个同构类，所以同构类无穷等价于顶点数无上界。可取的阶数之间允许有空缺。",
+      "title": "局部反魔总色数为三的无穷多个有限三部图"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201942-FA1D-TripartiteGraphsWithPrescribedCycleRankAndLeaves",
+  "review_scope": {
+    "boundary_cases": "The rank may equal the number of components and either positive count may equal one. An order bound of zero is included. The graph may have order strictly above any chosen bound.",
+    "correspondence": {
+      "conclusion": "For each such triple and each natural-number order bound a single graph has an order at least that bound and meets the counts, rank, and ordinary chromatic requirement. Three weights are attained and every admissible labeling has at least three.",
+      "correspondence": "Finite simple graphs of bounded order have only finitely many isomorphism classes. Relabeling on a finite ordinal preserves all graph and weight conditions. The rearranged rank equality and the two minimum clauses are equivalent to the original numerical assertions.",
+      "definitions": "Section 1 supplies the finite simple loopless graph convention, positive consecutive total labels, incident-edge weight sum, adjacent weight inequality, and the global minimum over total labelings. The discussion of odd cycles and the proof of Theorem 2.2 support the ordinary chromatic number three reading of tripartite.",
+      "hypotheses": "There is at least one connected component and at least one pendant vertex, and the prescribed cyclomatic number is at least the component count. Consequently all three of the paper’s integer parameters are natural numbers.",
+      "reviewer": "site-review-YQJ9Asyy4A8-QDFamftT3fmX5MZUsYuH4eMmbVcMtuw",
+      "scope": "This target covers Lau’s full Conjecture 3.3 as a positive assertion. Lau’s Problem 3.3 on unicyclic graphs with attached paths and Conjecture 3.1 on the universal behavior of unicyclic tripartite graphs are distinct questions.",
+      "source_statement": "The source is the final conjecture in Section 3 of Gee-Choon Lau’s first arXiv version, page 13. For every allowed triple the author asks for infinitely many tripartite graphs with the prescribed components, leaves, and cyclomatic number and local antimagic total chromatic number three."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. The review uses finite graph isomorphism, an integer rearrangement of the rank equation, and the attainment and lower bound description of a minimum to compare the formulations.",
+    "domains": "Natural numbers index the prescribed counts and the order bound. Each witness uses a finite ordinal vertex set, a simple graph, and one bijection with an inclusive interval of positive natural labels for the whole graph.",
+    "nonvacuity": "The triple of unit counts meets the input conditions. The goal supplies a graph for every bound and an admissible labeling of each witness that produces three distinct weights.",
+    "preparer": "site-publication-1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
+    "reviewer": "site-review-YQJ9Asyy4A8-QDFamftT3fmX5MZUsYuH4eMmbVcMtuw",
+    "source_sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913",
+    "target_digest": "74d1ae808c455f336942e6f90189b1fff4fb4396d14730d0680ecce75d91c364"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gee-Choon Lau"
+    ],
+    "locator": "Section 3, Conjecture 3.3, p. 13.",
+    "path": "README.md",
+    "prior_credit": "Gee-Choon Lau gives constructions with equal numbers of edges and vertices in Theorem 2.2 and infinite families of special cases in Corollary 2.3.",
+    "revision": "1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
+    "sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913"
+  },
+  "source_digest": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913",
+  "sources": {
+    "README.md": {
+      "sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (c μ ℓ : ℕ), 1 ≤ c → c ≤ μ → 1 ≤ ℓ →\n  ∀ N : ℕ, ∃ (p : ℕ) (G : SimpleGraph (Fin p)),\n    N ≤ p ∧\n    Nat.card G.ConnectedComponent = c ∧\n    Nat.card G.edgeSet + c = p + μ ∧\n    Nat.card {v : Fin p // Nat.card {w : Fin p // G.Adj v w} = 1} = ℓ ∧\n    G.chromaticNumber = 3 ∧\n    (let Labeling := (Fin p ⊕ G.edgeSet) ≃ Set.Icc (1 : ℕ) (p + Nat.card G.edgeSet)\n     let weight : Labeling → Fin p → ℕ := fun h v => by\n       classical\n       letI : Fintype G.edgeSet := Fintype.ofFinite _\n       exact (h (Sum.inl v)).val +\n         Finset.sum\n           ((Finset.univ : Finset G.edgeSet).filter (fun e => e.val ∈ G.incidenceSet v))\n           (fun e => (h (Sum.inr e)).val)\n     let colorCount : Labeling → ℕ := fun h => Nat.card (Set.range (weight h))\n     let admissible : Labeling → Prop := fun h =>\n       ∀ u v, G.Adj u v → weight h u ≠ weight h v\n     (∃ h : Labeling, admissible h ∧ colorCount h = 3) ∧\n       (∀ h : Labeling, admissible h → 3 ≤ colorCount h))\n)\n",
+    "state": "preparing",
+    "target_digest": "74d1ae808c455f336942e6f90189b1fff4fb4396d14730d0680ecce75d91c364"
+  },
+  "target_id": "proposition"
+}

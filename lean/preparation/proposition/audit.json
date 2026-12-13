@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The equal-rank boundary is included, as are the smallest positive component and pendant counts.",
+      "clause": "parameter-domain",
+      "conclusion": "Every integer triple selected by the paper lies in the natural-number domain of the frozen target, and every admissible natural-number triple meets the integer constraints.",
+      "definitions": "The inputs denote the number of connected components, the cyclomatic number, and the total number of degree-one vertices, respectively.",
+      "dependencies": "The correspondence uses the natural-number representation of the nonnegative integers and the listed inequalities of the original conjecture.",
+      "hypotheses": "The graph obligation follows under the three inequalities that the component and pendant counts are positive and the rank is at least the component count.",
+      "nonvacuity": "The triple with all three counts equal to one satisfies the premises, so the implications have an admissible specialization.",
+      "quantifiers": "The three input counts are independently universally quantified before any graph or lower bound on the order is selected.",
+      "scope_and_credit": "The parameter range is the opening clause of Lau’s Conjecture 3.3 in Section 3, page 13 of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal bound includes zero, and the weak comparison admits a witness exactly at the bound or above it. The attainable orders may have gaps.",
+      "clause": "unbounded-finite-order",
+      "conclusion": "Finite simple graphs of bounded order have only finitely many isomorphism classes. Conversely, graphs of strictly increasing orders lie in distinct isomorphism classes.",
+      "definitions": "The finite vertex type has order p, and a Mathlib simple graph on it has symmetric, irreflexive adjacency and at most one edge per unordered pair.",
+      "dependencies": "A finite graph can be relabeled onto a finite ordinal. Graph isomorphisms preserve adjacency and induce bijections on edges and admissible labelings, thereby preserving the counts and the minimum.",
+      "hypotheses": "All graph predicates in the subsequent conjunction apply to the same graph at the chosen order and retain the same prescribed triple.",
+      "nonvacuity": "Increasing the bound beyond a previous witness order rules out reusing that order. Each witness remains a single finite graph.",
+      "quantifiers": "For each fixed admissible triple and every natural-number bound, a finite order and graph are chosen together. Both witnesses may depend on that bound.",
+      "scope_and_credit": "Unbounded order expresses the infinitely many graphs of Lau’s Conjecture 3.3 up to isomorphism, with the finite simple loopless convention from Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the prescribed count is one, every vertex belongs to the same component. A graph with no vertices cannot satisfy the positive count.",
+      "clause": "connected-component-count",
+      "conclusion": "Taking the cardinality of the component type and comparing it by equality imposes exactly the requested number of connected components.",
+      "definitions": "The connected component type consists of classes of vertices under graph reachability, with any isolated vertex contributing a singleton class.",
+      "dependencies": "The target uses Mathlib graph reachability and cardinality of the connected component type of a graph on a finite vertex set.",
+      "hypotheses": "The prescribed component count is positive, and the graph is finite with the same vertex set used for the edge, leaf, and coloring conditions.",
+      "nonvacuity": "The condition requires components of the actual graph. The common graph witness also has the prescribed rank, leaves, and colors.",
+      "quantifiers": "The connected component count is asserted separately for every graph chosen at an arbitrary order bound and equals the fixed input count.",
+      "scope_and_credit": "The component count is Lau’s global count in Conjecture 3.3. It imposes no additional per-component cycle or labeling assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality to one excludes isolated vertices and vertices of degree two or higher from the count. A prescribed count of one is permitted.",
+      "clause": "pendant-vertex-count",
+      "conclusion": "The subtype of vertices whose neighbor count equals one has cardinality exactly the given pendant count.",
+      "definitions": "In a simple loopless graph the degree of a vertex is the number of distinct adjacent vertices. A pendant vertex has degree one.",
+      "dependencies": "The neighbor subtype uses Mathlib simple-graph adjacency and finite cardinality, which agree with degrees even in a disconnected graph.",
+      "hypotheses": "The fixed pendant count is positive and its test is applied to the same finite graph that realizes the component and rank requirements.",
+      "nonvacuity": "Positivity of the prescribed count forces at least one actual pendant vertex in every witness graph, independent of the lower bound on its order.",
+      "quantifiers": "The outer cardinality counts over every vertex of the chosen graph and the inner cardinality counts its neighbors.",
+      "scope_and_credit": "This is Lau’s total number of pendant vertices in Conjecture 3.3. The target supports pendant vertices distributed among components.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the prescribed rank equals the component count, cancellation gives equality of the numbers of vertices and edges, as in the source construction.",
+      "clause": "cyclomatic-number",
+      "conclusion": "Moving the vertex count to the right gives the frozen additive equality. Reading the equality in the integers and subtracting the vertex count recovers the original formula.",
+      "definitions": "The edge-set cardinality counts each unordered edge once, and p is the cardinality of the finite vertex type.",
+      "dependencies": "The comparison uses the cardinality of the Mathlib edge set, the finite vertex order, and arithmetic on the natural numbers.",
+      "hypotheses": "The preceding component equality identifies the component count in the rank formula, and the hypothesis puts the prescribed rank at least at that count.",
+      "nonvacuity": "Both sides contain actual graph counts. The additive comparison avoids loss of information from truncating subtraction on natural numbers.",
+      "quantifiers": "The equality is imposed for each chosen graph, using the same universally prescribed component count and cyclomatic number.",
+      "scope_and_credit": "The parenthetical definition comes directly from Lau’s Conjecture 3.3. The comparison is for the whole graph and leaves component-by-component ranks unrestricted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a disconnected witness the whole graph can have chromatic number three even when some components admit a proper two-coloring.",
+      "clause": "ordinary-chromatic-number",
+      "conclusion": "Ordinary chromatic number three ensures proper three-colorability together with failure of a proper coloring with two colors.",
+      "definitions": "The Mathlib chromatic number is the minimum color count for a proper ordinary vertex coloring. The source treats the non-bipartite three-colorable graphs as tripartite in this setting.",
+      "dependencies": "Section 1 and the proof of Theorem 2.2 distinguish the ordinary chromatic number from the total-labeling minimum. In that proof the non-bipartite case forces the ordinary value three.",
+      "hypotheses": "The condition is placed on the finite simple graph satisfying the numerical requirements, including when that graph is disconnected.",
+      "nonvacuity": "A genuinely non-bipartite graph is required even if the lower bound on the order is zero, since the ordinary chromatic number is fixed at three.",
+      "quantifiers": "Every graph witnessing the order bound must have ordinary chromatic number three on the entire vertex set.",
+      "scope_and_credit": "The reading follows Lau’s bipartite versus tripartite distinction in Section 3 and his odd-cycle tripartite examples preceding Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permissible label is one and the upper endpoint is included. Changing the number of components contributes no further labels.",
+      "clause": "total-labeling-bijection",
+      "conclusion": "The interval equivalence makes every vertex and edge label different and uses every integer in the prescribed interval exactly once.",
+      "definitions": "The sum type keeps vertex and edge positions distinct. The equivalence is a bijection onto the inclusive integer interval from one through the sum of the vertex and edge counts.",
+      "dependencies": "The construction uses Lean’s disjoint sum and equivalence and Mathlib’s closed interval subtype on the natural numbers.",
+      "hypotheses": "The graph and its vertex and edge counts have already been fixed by the outer graph witness. Each labeling ranges over all of its components together.",
+      "nonvacuity": "The attainment clause explicitly supplies such a bijection together with adjacency admissibility, so a lack of local labelings cannot satisfy the minimum obligation.",
+      "quantifiers": "The existential labeling and every labeling tested for the lower bound range over the same equivalence type for the chosen graph.",
+      "scope_and_credit": "This is Lau’s total labeling from Section 1 on page 1. The edge-only labelings defined later on that page belong to a different invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an isolated vertex the incident sum is zero. For a pendant vertex there is exactly one incident edge and its label is added once.",
+      "clause": "incident-edge-weights",
+      "conclusion": "Each selected edge contributes its label once at this vertex. The resulting sum plus the vertex label gives exactly the paper’s induced weight.",
+      "definitions": "The first term takes the numeric label at the vertex position. The second sums the numeric labels of exactly the edges incident to that vertex.",
+      "dependencies": "The Lean expression uses the finite edge subtype, the incidence set, the two injections into the sum, and a finite sum over the filtered enumeration.",
+      "hypotheses": "The graph is simple and finite, so its edge subtype has a finite enumeration and the incidence filter identifies a finite set of actual edges.",
+      "nonvacuity": "The filter includes the actual incident edges of the graph, and the vertex term is present even when the incidence set is empty.",
+      "quantifiers": "The weight is defined for every labeling and every vertex of the selected graph and is used uniformly in both minimum clauses.",
+      "scope_and_credit": "The formula implements the vertex-weight definition on page 1 of Lau’s paper. The same total labeling supplies both terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex participates in the global weight count even though it yields no adjacency comparison. Symmetry makes both orientations equivalent.",
+      "clause": "adjacent-weights-differ",
+      "conclusion": "All adjacent vertices must have different weights. The same weight may occur at nonadjacent vertices, including vertices in distinct components.",
+      "definitions": "Admissibility is precisely the condition that the function of induced weights defines a proper vertex coloring of the chosen graph.",
+      "dependencies": "The definition depends on Mathlib graph adjacency and the preceding incident-edge weight function, with inequality in the natural numbers.",
+      "hypotheses": "The comparison applies whenever the two vertices are adjacent, using the same total labeling and the same weight calculation at both vertices.",
+      "nonvacuity": "A witness of ordinary chromatic number three cannot be edgeless, so the adjacency condition has actual edges to test.",
+      "quantifiers": "For a given labeling, every ordered pair of vertices is tested for weight inequality under the adjacency premise.",
+      "scope_and_credit": "The adjacency rule is the definition of local antimagic total labeling in Section 1 of Lau’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A count of two or less for any admissible labeling would violate the lower bound. A graph admitting only counts greater than three would fail attainment.",
+      "clause": "attained-global-minimum",
+      "conclusion": "Attainment gives a feasible value three and the universal lower bound makes it least. A minimum equal to three conversely gives both listed properties.",
+      "definitions": "The finite range consists of the distinct numeric weights on all vertices of the graph for a single labeling. The cardinality of that range counts the induced colors.",
+      "dependencies": "The equivalence uses finite range cardinality and the characterization of a minimum by attainment and a universal lower bound. The source also gives the ordinary chromatic number as a lower bound.",
+      "hypotheses": "The lower bound is over labelings satisfying the adjacency rule. Both conjuncts use the same graph and the same definitions of labeling and weight.",
+      "nonvacuity": "The explicit labeling in the first conjunct makes the admissible set nonempty. The universal lower bound therefore cannot establish equality by vacuity.",
+      "quantifiers": "One admissible whole-graph labeling must produce exactly three distinct weights, and every admissible whole-graph labeling is checked against the lower bound.",
+      "scope_and_credit": "This is the value three requested by Conjecture 3.3, using Lau’s whole-graph definition on page 1. Several components share the same vertex and edge label interval.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67252692f464f28112e5c6d79c82ec43545374c3855fd8854dc0749f745a2cbf",
+  "repository": "lean4human/L4H-20261213-201942-FA1D-TripartiteGraphsWithPrescribedCycleRankAndLeaves",
+  "reviewer_operation": "site-review-YQJ9Asyy4A8-QDFamftT3fmX5MZUsYuH4eMmbVcMtuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire positive conjecture on page 13 is represented. The frozen clauses account for the three universal parameters and bounds, infinite existence through unbounded finite order, exact counts of components and pendant vertices, the cyclomatic identity, the tripartite condition, and both directions of the minimum assertion. The assumptions carry the labeling, weight, and adjacency definitions from Section 1. The finite-order formulation preserves the original infinitude because every finite graph has a finite ordinal presentation, the graph conditions are invariant under relabeling, and bounded order contains only finitely many isomorphism classes of simple graphs.",
+  "source_digest": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913",
+  "target_id": "proposition"
+}
