@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201942-FA1D-TripartiteGraphsWithPrescribedCycleRankAndLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "74d1ae808c455f336942e6f90189b1fff4fb4396d14730d0680ecce75d91c364",
+      "source": {
+        "revision": "1bbcdf9d2e1c53f242a0a41fae8f79a0c60c53c2",
+        "path": "README.md",
+        "sha256": "9aadecda75e37c659081291725f7101b35ea187eb85aff82fabcb249e6639913",
+        "authors": [
+          "Gee-Choon Lau"
+        ],
+        "locator": "Section 3, Conjecture 3.3, p. 13.",
+        "prior_credit": "Gee-Choon Lau gives constructions with equal numbers of edges and vertices in Theorem 2.2 and infinite families of special cases in Corollary 2.3."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of integers $c\\ge 1$, $\\mu\\ge c$, and $\\ell\\ge 1$, there exist infinitely many pairwise non-isomorphic finite, simple, loopless tripartite graphs $G$ with exactly $c$ connected components, exactly $\\ell$ pendant vertices, cyclomatic number $\\lvert E(G)\\rvert-\\lvert V(G)\\rvert+c=\\mu$, and local antimagic total chromatic number $\\chi_{\\mathrm{lat}}(G)=3$.\n\nEquivalently, for each fixed triple and each nonnegative integer $N$, some such graph has at least $N$ vertices. There are only finitely many isomorphism classes of simple graphs of any given order, so infinitely many isomorphism classes amount to unbounded order. The orders attained may have gaps.",
+          "title": "Infinitely many tripartite graphs with local antimagic total chromatic number three",
+          "value": "The formalization fixes the three prescribed counts while allowing the graph order to grow. It states both attainment and minimality for the number of weights under a single labeling of all vertices and edges."
+        },
+        "zh": {
+          "statement": "对任意整数 $c\\ge 1$、$\\mu\\ge c$ 和 $\\ell\\ge 1$，存在无穷多个两两非同构的有限、简单、无环边三部图 $G$，恰有 $c$ 个连通分量和 $\\ell$ 个悬挂顶点，圈秩为 $\\lvert E(G)\\rvert-\\lvert V(G)\\rvert+c=\\mu$，且局部反魔总色数 $\\chi_{\\mathrm{lat}}(G)=3$。\n\n等价地，固定这三个参数后，对每个非负整数 $N$，都存在满足上述条件且至少有 $N$ 个顶点的图。给定阶数的简单图只有有限个同构类，所以同构类无穷等价于顶点数无上界。可取的阶数之间允许有空缺。",
+          "title": "局部反魔总色数为三的无穷多个有限三部图",
+          "value": "形式化固定三个指定参数，同时允许图的阶数增大。它用覆盖全部顶点和边的同一个标号来定义顶点权重，并刻画权重数的可达性和最小性。"
+        }
+      }
+    }
+  }
 }
